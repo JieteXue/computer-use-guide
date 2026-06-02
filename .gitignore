@@ -13,6 +13,7 @@
 
 # Generated HTML reader data
 00-html/00-docs-data.js
+dist/
 
 # Logs and temporary files
 *.log

@@ -18,11 +18,29 @@ Language: zh
 
 ## 从哪里开始
 
-如果你在 GitHub 上阅读，先读当前文件，再按下面的阅读路径继续。
+**大多数读者建议先用 Release 离线包。** 它是这个项目面向普通读者的主要入口：下载、解压、打开 `00-HOME.html` 即可阅读，不需要 Git、不需要 Node.js、不需要命令行。
 
-如果你在本地阅读，并希望使用左右分栏的阅读界面，可以使用 [00-html/00-HOME.html](00-html/00-HOME.html)。这个 HTML 文件本身会提交到 Git，但它读取的 `00-html/00-docs-data.js` 是本地生成文件；刚 clone 下来时通常还不存在。
+只有在你想修改、翻译、维护或二次整理这些文档时，才需要 clone 整个仓库。
 
-本地使用步骤：
+| 优先级 | 你是谁 | 推荐入口 | 需要做什么 |
+|--------|--------|----------|------------|
+| 推荐 | 只想阅读这套手册 | Releases 里的 `computer-use-guide-html.zip` | 解压后打开 `00-HOME.html` |
+| 可选 | 只想快速预览 | GitHub 页面上的 README 和 Markdown 链接 | 直接点击阅读 |
+| 维护者 | 想修改、翻译或发布新版本 | clone 整个仓库 | 修改 Markdown，生成 HTML 数据，运行检查脚本 |
+
+## 如果只是阅读
+
+在 GitHub 上阅读时，先读当前文件，再按下面的阅读路径继续。GitHub 会直接渲染 Markdown，适合快速查看内容。
+
+如果你下载的是 Release 里的 `computer-use-guide-html.zip`，解压后直接打开里面的 `00-HOME.html`。这个包已经包含 `00-docs-data.js`，所以不需要运行任何命令。这是推荐给普通读者的主要使用方式。
+
+Release 离线包只保证 HTML 阅读器内部的章节跳转可用。指向 Markdown 源文件、脚本或维护文件的链接会跳到 GitHub 仓库，而不是本地文件。
+
+## 如果要维护
+
+如果你 clone 了整个仓库，并希望使用左右分栏的本地阅读界面，可以使用 [00-html/00-HOME.html](00-html/00-HOME.html)。这个 HTML 文件本身会提交到 Git，但它读取的 `00-html/00-docs-data.js` 是本地生成文件；刚 clone 下来时通常还不存在。
+
+维护者本地使用步骤：
 
 1. 在仓库根目录运行：
 
@@ -60,6 +78,16 @@ bash scripts/check-docs.sh
 ```
 
 如果要做较大的结构调整，先读 [AGENTS.md](AGENTS.md)。
+
+不要把 `00-html/00-docs-data.js` 当作正文来维护。它是从 Markdown 生成的，只应该出现在本地阅读器或 Release 离线包里。
+
+如果要发布给不熟悉技术的读者，生成 Release 离线包：
+
+```bash
+bash scripts/build-release-html.sh
+```
+
+然后把 `dist/computer-use-guide-html.zip` 上传到 GitHub Release。这个 zip 里包含 `00-HOME.html`、`00-docs-data.js` 和简单说明，下载者解压后直接打开 `00-HOME.html`。
 
 ## 这件事为什么重要
 

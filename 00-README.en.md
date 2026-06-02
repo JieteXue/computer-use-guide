@@ -18,11 +18,29 @@ It is meant to be read as a handbook, not as a software package. The Markdown fi
 
 ## Start Here
 
-If you are reading on GitHub, start with this file, then continue through the reading path below.
+**Most readers should start with the Release offline package.** It is the main entry point for ordinary readers: download, unzip, and open `00-HOME.html`. No Git, Node.js, or command line is required.
 
-If you are reading locally and want a two-pane interface, use [00-html/00-HOME.html](00-html/00-HOME.html). The HTML file is committed to Git, but the file it reads, `00-html/00-docs-data.js`, is generated locally and is usually absent after a fresh clone.
+Only clone the full repository if you want to edit, translate, maintain, or republish the guide.
 
-Local use steps:
+| Priority | Who you are | Recommended entry | What to do |
+|----------|-------------|-------------------|------------|
+| Recommended | You only want to read the guide | `computer-use-guide-html.zip` from Releases | Unzip it and open `00-HOME.html` |
+| Optional | You only want a quick preview | README and Markdown links on GitHub | Click and read |
+| Maintainer | You want to edit, translate, or publish a new version | Clone the full repository | Edit Markdown, generate HTML data, run checks |
+
+## If You Only Want To Read
+
+When reading on GitHub, start with this file, then continue through the reading path below. GitHub renders the Markdown directly.
+
+If you downloaded `computer-use-guide-html.zip` from Releases, unzip it and open `00-HOME.html` inside the folder. The package already includes `00-docs-data.js`, so no command is required. This is the recommended workflow for ordinary readers.
+
+The offline Release package only guarantees that internal HTML reader navigation works. Links to Markdown source files, scripts, or maintenance files open the GitHub repository instead of local files.
+
+## If You Want To Maintain It
+
+If you cloned the full repository and want a local two-pane reading interface, use [00-html/00-HOME.html](00-html/00-HOME.html). The HTML file is committed to Git, but the file it reads, `00-html/00-docs-data.js`, is generated locally and is usually absent after a fresh clone.
+
+Maintainer local use steps:
 
 1. From the repository root, run:
 
@@ -60,6 +78,16 @@ bash scripts/check-docs.sh
 ```
 
 Use `AGENTS.md` before making larger structural changes.
+
+Do not maintain `00-html/00-docs-data.js` as source content. It is generated from Markdown and should only exist in the local reader or the Release offline package.
+
+To publish an offline package for non-technical readers, build the Release zip:
+
+```bash
+bash scripts/build-release-html.sh
+```
+
+Then upload `dist/computer-use-guide-html.zip` to the GitHub Release. The zip includes `00-HOME.html`, `00-docs-data.js`, and a short README, so readers can unzip it and open `00-HOME.html` directly.
 
 ## Why This Matters
 
