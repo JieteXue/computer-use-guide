@@ -1,13 +1,3 @@
----
-Title: "Computer Use Guide"
-Date: 2026-06-02
-Updated: 2026-06-02
-Tags: [computer_use, guide]
-Author: "Jiete XUE"
-Status: draft
-Language: en
----
-
 <div align="center">
 
 # Computer Use Guide
