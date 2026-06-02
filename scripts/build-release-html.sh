@@ -16,6 +16,7 @@ mkdir -p "$package_dir"
 
 cp 00-html/00-HOME.html "$package_dir/00-HOME.html"
 cp 00-html/00-docs-data.js "$package_dir/00-docs-data.js"
+cp LICENSE "$package_dir/LICENSE"
 
 cat > "$package_dir/README.txt" <<'EOF'
 Computer Use Guide - Offline HTML Reader
@@ -31,6 +32,8 @@ No Node.js, command line, or repository clone is required.
 
 Only the HTML reader files are included in this Release package. Links to source Markdown files, scripts, or maintenance notes may open the GitHub repository.
 
+License: MIT. See LICENSE in this folder.
+
 中文：
 这个 Release 包是推荐的离线阅读方式。
 
@@ -41,6 +44,8 @@ Only the HTML reader files are included in this Release package. Links to source
 不需要安装 Node.js，不需要使用命令行，也不需要 clone 仓库。
 
 这个 Release 包只包含 HTML 阅读器需要的文件。指向 Markdown 源文件、脚本或维护说明的链接可能会打开 GitHub 仓库。
+
+许可证：MIT。见本文件夹中的 LICENSE。
 EOF
 
 (
