@@ -4,14 +4,11 @@
 
 **A bilingual personal computer use handbook for file organization, backups, security, terminal safety, Git, AI-assisted workflows, and long-term project maintenance.**
 
-[中文](00-README.zh.md) | [English](00-README.en.md) | [Reading Index](index.en.md) | [Offline Release](https://github.com/JieteXue/computer-use-guide/releases) | [License](LICENSE)
+[中文](00-README.zh.md) | [English](00-README.en.md)
 
-![Docs](https://img.shields.io/badge/docs-Markdown-2563eb)
-![Languages](https://img.shields.io/badge/language-中文%20%7C%20English-0f766e)
-![Offline](https://img.shields.io/badge/offline-HTML%20reader-7c3aed)
-![Release](https://img.shields.io/github/v/release/JieteXue/computer-use-guide?label=release)
-![License](https://img.shields.io/badge/license-MIT-111827)
-![Status](https://img.shields.io/badge/status-draft-f59e0b)
+[![Docs](https://img.shields.io/badge/docs-Reading_Index-0f766e)](index.en.md)
+[![Offline Release](https://img.shields.io/github/v/release/JieteXue/computer-use-guide?label=release)](https://github.com/JieteXue/computer-use-guide/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b)](LICENSE)
 
 </div>
 

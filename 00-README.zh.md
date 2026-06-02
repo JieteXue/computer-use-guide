@@ -4,14 +4,12 @@
 
 **一套双语个人电脑使用手册，整理文件管理、备份同步、账号安全、终端安全、Git、AI 辅助工作和项目长期维护习惯。**
 
-[中文](00-README.zh.md) | [English](00-README.en.md) | [阅读索引](index.zh.md) | [离线 Release](https://github.com/JieteXue/computer-use-guide/releases) | [License](LICENSE)
+[中文](00-README.zh.md) | [English](00-README.en.md)
 
-![Docs](https://img.shields.io/badge/docs-Markdown-2563eb)
-![Languages](https://img.shields.io/badge/language-中文%20%7C%20English-0f766e)
-![Offline](https://img.shields.io/badge/offline-HTML%20reader-7c3aed)
-![Release](https://img.shields.io/github/v/release/JieteXue/computer-use-guide?label=release)
-![License](https://img.shields.io/badge/license-MIT-111827)
-![Status](https://img.shields.io/badge/status-draft-f59e0b)
+[![Docs](https://img.shields.io/badge/docs-Reading_Index-0f766e)](index.en.md)
+[![Offline Release](https://img.shields.io/github/v/release/JieteXue/computer-use-guide?label=release)](https://github.com/JieteXue/computer-use-guide/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b)](LICENSE)
+
 
 </div>
 
