@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑使用手册 | Computer Use Guide</title>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #65717f;
+      --line: #d9ddd8;
+      --accent: #0f766e;
+      --accent-soft: #e8f4f1;
+      --hover: #eef7f5;
+      --code: #17201f;
+      --shadow: 0 16px 40px rgba(31, 41, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      padding: 14px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand svg {
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .lang-toggle button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+    }
+
+    .nav-filter {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .nav-group {
+      margin: 14px 0;
+    }
+
+    .nav-title {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 3px;
+    }
+
+    .nav-category {
+      margin: 4px 0;
+    }
+
+    .nav-category-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 7px 8px;
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-category-title svg {
+      flex: 0 0 auto;
+    }
+
+    .nav-category-title:hover {
+      background: var(--hover);
+    }
+
+    .nav-sublist {
+      display: grid;
+      gap: 2px;
+      margin: 3px 0 5px 16px;
+      padding-left: 8px;
+      border-left: 1px solid #dce7e4;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 7px;
+      align-items: start;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-item.compact {
+      grid-template-columns: 10px 1fr;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 6px;
+    }
+
+    .nav-item.compact .nav-label strong {
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .nav-item.compact .nav-label span {
+      display: none;
+    }
+
+    .nav-item:hover {
+      background: var(--hover);
+      border-color: #c9e3de;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: #9ccfc5;
+    }
+
+    .nav-item svg {
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .nav-label {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .nav-label strong {
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .nav-label span {
+      color: var(--muted);
+      display: none;
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .content {
+      min-width: 0;
+      padding: 26px;
+    }
+
+    .reader {
+      max-width: 980px;
+      min-height: calc(100vh - 52px);
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .reader-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 251, 249, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    .reader-title {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .reader-title strong,
+    .reader-title span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reader-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reader-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .reader-actions a {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--accent);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .markdown {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 34px 34px 56px;
+    }
+
+    .markdown h1,
+    .markdown h2,
+    .markdown h3 {
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 1.35em 0 0.55em;
+    }
+
+    .markdown h1 {
+      margin-top: 0;
+      font-size: 34px;
+    }
+
+    .markdown h2 {
+      font-size: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .markdown h3 {
+      font-size: 19px;
+    }
+
+    .markdown p,
+    .markdown ul,
+    .markdown ol,
+    .markdown table,
+    .markdown pre {
+      margin: 0 0 16px;
+    }
+
+    .markdown ul,
+    .markdown ol {
+      padding-left: 1.4em;
+    }
+
+    .markdown li {
+      margin: 5px 0;
+    }
+
+    .markdown code {
+      background: #eef2f1;
+      border: 1px solid #dce4e2;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .markdown pre {
+      overflow: auto;
+      background: var(--code);
+      color: #f2f7f5;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .markdown pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+
+    .markdown table {
+      width: 100%;
+      border-collapse: collapse;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .markdown th,
+    .markdown td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+
+    .markdown th {
+      background: #eef2f1;
+      text-align: left;
+    }
+
+    .markdown a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .markdown a:hover {
+      text-decoration: underline;
+    }
+
+    .markdown hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 28px 0;
+    }
+
+    .notice {
+      border: 1px solid #b7d8d2;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      padding: 18px;
+    }
+
+    .notice h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .notice p:last-child,
+    .notice pre:last-child {
+      margin-bottom: 0;
+    }
+
+    .doc-nav {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 34px 38px;
+    }
+
+    .doc-nav-title {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .doc-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .doc-nav-button {
+      display: grid;
+      gap: 4px;
+      min-height: 74px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfbf9;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .doc-nav-button:hover {
+      background: var(--hover);
+      border-color: #b7d8d2;
+    }
+
+    .doc-nav-button[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.46;
+    }
+
+    .doc-nav-button[aria-disabled="true"]:hover {
+      background: #fbfbf9;
+      border-color: var(--line);
+    }
+
+    .doc-nav-button span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .doc-nav-button strong {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    [data-lang-block] {
+      display: none;
+    }
+
+    html[data-lang="zh"] [data-lang-block="zh"],
+    html[data-lang="en"] [data-lang-block="en"] {
+      display: contents;
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .reader {
+        min-height: auto;
+      }
+
+      .markdown {
+        padding: 24px 18px 42px;
+      }
+
+      .doc-nav {
+        padding: 0 18px 28px;
+      }
+
+      .doc-nav-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1 0-4h12"/>
+        </svg>
+        <span data-i18n="brand">电脑使用手册</span>
+      </div>
+
+      <div class="lang-toggle" aria-label="Language switch">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <input class="nav-filter" id="navFilter" type="search" placeholder="Filter">
+
+      <nav id="sideNav" aria-label="Document navigation"></nav>
+    </aside>
+
+    <main class="content">
+      <article class="reader">
+        <div class="reader-bar">
+          <div class="reader-title">
+            <strong id="readerTitle">电脑使用手册</strong>
+            <span id="readerPath">00-README.zh.md</span>
+          </div>
+          <div class="reader-actions">
+            <a id="readerRaw" href="../00-README.zh.md" target="_blank" rel="noreferrer">原始文件</a>
+          </div>
+        </div>
+        <div class="markdown" id="readerBody"></div>
+        <nav class="doc-nav" id="docNav" aria-label="Document navigation"></nav>
+      </article>
+    </main>
+  </div>
+
+  <script src="00-docs-data.js"></script>
+  <script>
+    const icon = {
+      file: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+      folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+      git: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M15 18H9a3 3 0 0 1-3-3"/></svg>',
+      bot: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+      wrench: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg>',
+      shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3Z"/></svg>'
+    };
+
+    const content = {
+      zh: {
+        brand: '电脑使用手册',
+        raw: '原始文件',
+        filter: '过滤导航',
+        bottomNav: '页面跳转',
+        previous: '上一篇',
+        next: '下一篇',
+        back: '返回',
+        none: '无',
+        missing: '没有找到这个 Markdown 文件。请重新生成 00-html/00-docs-data.js。',
+        dataMissingTitle: '缺少 HTML 阅读器数据',
+        dataMissingBody: '这个页面需要读取 00-html/00-docs-data.js。它是从 Markdown 自动生成的本地文件，不会提交到 Git。首次 clone 后或 Markdown 更新后，请在仓库根目录运行：',
+        dataMissingAfter: '生成完成后，刷新或重新打开 00-html/00-HOME.html。',
+        nav: [
+          ['快速入口', [
+            ['中文总览', '00-README.zh.md', icon.file],
+            ['中文索引', 'index.zh.md', icon.file],
+            ['AI 维护入口', 'AGENTS.md', icon.shield]
+          ]],
+          ['推荐阅读顺序', [
+            ['基本原则', '01-basic-principles.zh.md', icon.file],
+            ['文件与文件夹管理', '02-file-and-folder-management.zh.md', icon.file],
+            ['备份与同步', '03-backup-and-sync.zh.md', icon.file],
+            ['软件与系统维护', '04-software-and-system.zh.md', icon.file],
+            ['安全与账号', '05-security-and-accounts.zh.md', icon.file],
+            ['终端与自动化', '06-terminal-and-automation.zh.md', icon.file],
+            ['检查清单', '99-checklist.zh.md', icon.file]
+          ]],
+          ['专题模块', [
+            {
+              label: '文件命名',
+              icon: icon.folder,
+              children: [
+                ['专题总览', '10-file-naming/00-README.zh.md', icon.file],
+                ['默认规则', '10-file-naming/01-default-rules.zh.md', icon.file],
+                ['场景选择', '10-file-naming/02-scenario-guide.zh.md', icon.file],
+                ['特殊字符', '10-file-naming/03-special-characters.zh.md', icon.file],
+                ['批量重命名', '10-file-naming/04-batch-renaming.zh.md', icon.file],
+                ['Web 链接', '10-file-naming/10-web-link.zh.md', icon.file]
+              ]
+            },
+            {
+              label: 'Git 使用',
+              icon: icon.git,
+              children: [
+                ['专题总览', '20-git-use/00-README.zh.md', icon.file],
+                ['日常流程', '20-git-use/01-daily-workflow.zh.md', icon.file],
+                ['发布与版本', '20-git-use/10-release/00-README.zh.md', icon.file],
+                ['语义化版本', '20-git-use/10-release/10-semantic-versioning/00-README.zh.md', icon.file],
+                ['语义化版本参考', '20-git-use/10-release/10-semantic-versioning/web-link.zh.md', icon.file]
+              ]
+            },
+            {
+              label: 'AI 使用',
+              icon: icon.bot,
+              children: [
+                ['专题总览', '30-ai-use/00-README.zh.md', icon.file],
+                ['什么时候用 AI', '30-ai-use/01-when-to-use-ai.zh.md', icon.file],
+                ['上下文与提示词', '30-ai-use/02-context-and-prompts.zh.md', icon.file],
+                ['文件和项目整理', '30-ai-use/03-ai-for-file-and-project-organization.zh.md', icon.file],
+                ['写作与总结', '30-ai-use/04-ai-for-writing-and-summarizing.zh.md', icon.file],
+                ['代码与终端', '30-ai-use/05-ai-for-code-terminal-and-automation.zh.md', icon.file],
+                ['验证与隐私', '30-ai-use/06-verification-and-privacy.zh.md', icon.file]
+              ]
+            },
+            {
+              label: '项目维护',
+              icon: icon.wrench,
+              children: [
+                ['专题总览', '40-project-maintenance/00-README.zh.md', icon.file],
+                ['写作风格', '40-project-maintenance/01-writing-style.zh.md', icon.file],
+                ['结构与导航', '40-project-maintenance/02-navigation-and-structure.zh.md', icon.file],
+                ['AI 维护 Skill', '40-project-maintenance/03-ai-maintenance-skill.zh.md', icon.file],
+                ['团队协作', '40-project-maintenance/04-team-collaboration.zh.md', icon.file],
+                ['维护检查清单', '40-project-maintenance/05-review-checklist.zh.md', icon.file]
+              ]
+            }
+          ]],
+          ['维护', [
+            ['维护检查清单', '40-project-maintenance/05-review-checklist.zh.md', icon.file]
+          ]]
+        ],
+        defaultDoc: '00-README.zh.md'
+      },
+      en: {
+        brand: 'Computer Use Guide',
+        raw: 'Raw file',
+        filter: 'Filter navigation',
+        bottomNav: 'Page Navigation',
+        previous: 'Previous',
+        next: 'Next',
+        back: 'Back',
+        none: 'None',
+        missing: 'This Markdown file was not found. Regenerate 00-html/00-docs-data.js.',
+        dataMissingTitle: 'HTML reader data is missing',
+        dataMissingBody: 'This page reads 00-html/00-docs-data.js. That file is generated locally from Markdown and is not committed to Git. After a fresh clone or Markdown update, run this from the repository root:',
+        dataMissingAfter: 'After generation finishes, refresh or reopen 00-html/00-HOME.html.',
+        nav: [
+          ['Quick Entry', [
+            ['English Overview', '00-README.en.md', icon.file],
+            ['English Index', 'index.en.md', icon.file],
+            ['AI Maintenance Entry', 'AGENTS.md', icon.shield]
+          ]],
+          ['Recommended Reading Order', [
+            ['Basic Principles', '01-basic-principles.en.md', icon.file],
+            ['File and Folder Management', '02-file-and-folder-management.en.md', icon.file],
+            ['Backup and Sync', '03-backup-and-sync.en.md', icon.file],
+            ['Software and System', '04-software-and-system.en.md', icon.file],
+            ['Security and Accounts', '05-security-and-accounts.en.md', icon.file],
+            ['Terminal and Automation', '06-terminal-and-automation.en.md', icon.file],
+            ['Checklist', '99-checklist.en.md', icon.file]
+          ]],
+          ['Topic Modules', [
+            {
+              label: 'File Naming',
+              icon: icon.folder,
+              children: [
+                ['Topic Overview', '10-file-naming/00-README.en.md', icon.file],
+                ['Default Rules', '10-file-naming/01-default-rules.en.md', icon.file],
+                ['Scenario Guide', '10-file-naming/02-scenario-guide.en.md', icon.file],
+                ['Special Characters', '10-file-naming/03-special-characters.en.md', icon.file],
+                ['Batch Renaming', '10-file-naming/04-batch-renaming.en.md', icon.file],
+                ['Web Links', '10-file-naming/10-web-link.en.md', icon.file]
+              ]
+            },
+            {
+              label: 'Git Use',
+              icon: icon.git,
+              children: [
+                ['Topic Overview', '20-git-use/00-README.en.md', icon.file],
+                ['Daily Workflow', '20-git-use/01-daily-workflow.en.md', icon.file],
+                ['Release and Versioning', '20-git-use/10-release/00-README.en.md', icon.file],
+                ['Semantic Versioning', '20-git-use/10-release/10-semantic-versioning/00-README.en.md', icon.file],
+                ['Semantic Versioning Reference', '20-git-use/10-release/10-semantic-versioning/web-link.en.md', icon.file]
+              ]
+            },
+            {
+              label: 'AI Use',
+              icon: icon.bot,
+              children: [
+                ['Topic Overview', '30-ai-use/00-README.en.md', icon.file],
+                ['When to Use AI', '30-ai-use/01-when-to-use-ai.en.md', icon.file],
+                ['Context and Prompts', '30-ai-use/02-context-and-prompts.en.md', icon.file],
+                ['File and Project Organization', '30-ai-use/03-ai-for-file-and-project-organization.en.md', icon.file],
+                ['Writing and Summarizing', '30-ai-use/04-ai-for-writing-and-summarizing.en.md', icon.file],
+                ['Code, Terminal, Automation', '30-ai-use/05-ai-for-code-terminal-and-automation.en.md', icon.file],
+                ['Verification and Privacy', '30-ai-use/06-verification-and-privacy.en.md', icon.file]
+              ]
+            },
+            {
+              label: 'Project Maintenance',
+              icon: icon.wrench,
+              children: [
+                ['Topic Overview', '40-project-maintenance/00-README.en.md', icon.file],
+                ['Writing Style', '40-project-maintenance/01-writing-style.en.md', icon.file],
+                ['Structure and Navigation', '40-project-maintenance/02-navigation-and-structure.en.md', icon.file],
+                ['AI Maintenance Skill', '40-project-maintenance/03-ai-maintenance-skill.en.md', icon.file],
+                ['Team Collaboration', '40-project-maintenance/04-team-collaboration.en.md', icon.file],
+                ['Maintenance Checklist', '40-project-maintenance/05-review-checklist.en.md', icon.file]
+              ]
+            }
+          ]],
+          ['Maintenance', [
+            ['Maintenance Checklist', '40-project-maintenance/05-review-checklist.en.md', icon.file]
+          ]]
+        ],
+        defaultDoc: '00-README.en.md'
+      }
+    };
+
+    let currentLang = localStorage.getItem('computer-use-guide-lang') || 'zh';
+    let currentDoc = getHashDoc() || content[currentLang].defaultDoc;
+
+    function renderShell(lang) {
+      const data = content[lang];
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        node.textContent = data[node.dataset.i18n];
+      });
+      document.querySelectorAll('[data-set-lang]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.setLang === lang));
+      });
+      document.getElementById('readerRaw').textContent = data.raw;
+      document.getElementById('navFilter').placeholder = data.filter;
+      document.getElementById('sideNav').innerHTML = data.nav.map(([group, items]) => `
+        <section class="nav-group">
+          <h2 class="nav-title">${group}</h2>
+          <div class="nav-list">
+            ${items.map((item) => renderNavItem(item)).join('')}
+          </div>
+        </section>
+      `).join('');
+      bindNavButtons();
+      applyNavFilter();
+    }
+
+    function renderNavItem(item) {
+      if (Array.isArray(item)) {
+        return renderDocButton(item);
+      }
+
+      return `
+        <details class="nav-category"${item.children.some((child) => child[1] === currentDoc) ? ' open' : ''}>
+          <summary class="nav-category-title">${item.icon}<span>${item.label}</span></summary>
+          <div class="nav-sublist">
+            ${item.children.map((child) => renderDocButton(child, true)).join('')}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderDocButton([label, path, svg], compact = false) {
+      return `
+        <button class="nav-item${compact ? ' compact' : ''}${path === currentDoc ? ' active' : ''}" type="button" data-doc="${path}">
+          ${svg}
+          <span class="nav-label">
+            <strong>${label}</strong>
+            <span>${path}</span>
+          </span>
+        </button>
+      `;
+    }
+
+    function bindNavButtons() {
+      document.querySelectorAll('[data-doc]').forEach((button) => {
+        button.addEventListener('click', () => openDoc(button.dataset.doc, true));
+      });
+    }
+
+    function applyNavFilter() {
+      const query = document.getElementById('navFilter').value.trim().toLowerCase();
+      document.querySelectorAll('.nav-group').forEach((group) => {
+        let groupHasMatch = false;
+        group.querySelectorAll('.nav-item').forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const matched = !query || text.includes(query);
+          item.hidden = !matched;
+          groupHasMatch = groupHasMatch || matched;
+        });
+        group.querySelectorAll('.nav-category').forEach((category) => {
+          const matchedTitle = category.querySelector('.nav-category-title').textContent.toLowerCase().includes(query);
+          if (query && matchedTitle) {
+            category.querySelectorAll('.nav-item').forEach((item) => {
+              item.hidden = false;
+            });
+          }
+          const matchedChildren = [...category.querySelectorAll('.nav-item')].some((item) => !item.hidden);
+          category.hidden = query ? !(matchedChildren || matchedTitle) : false;
+          if (query && (matchedChildren || matchedTitle)) {
+            category.open = true;
+          }
+        });
+        group.hidden = query ? !groupHasMatch && !group.textContent.toLowerCase().includes(query) : false;
+      });
+    }
+
+    function openDoc(path, updateHash) {
+      const docs = window.COMPUTER_USE_DOCS || {};
+      const raw = docs[path];
+      const data = content[currentLang];
+      currentDoc = path;
+
+      if (!window.COMPUTER_USE_DOCS) {
+        renderMissingDataNotice(data);
+        return;
+      }
+
+      document.getElementById('readerTitle').textContent = extractTitle(raw) || path;
+      document.getElementById('readerPath').textContent = path;
+      document.getElementById('readerRaw').href = `../${path}`;
+      document.getElementById('readerBody').innerHTML = raw ? renderMarkdown(stripReadingNavigation(stripFrontmatter(raw)), path) : `<p>${escapeHtml(data.missing)}</p>`;
+      document.getElementById('docNav').innerHTML = raw ? renderBottomNav(raw, path, data) : '';
+
+      document.querySelectorAll('[data-doc]').forEach((button) => {
+        button.classList.toggle('active', button.dataset.doc === path);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', `#doc=${encodeURIComponent(path)}`);
+      }
+
+      document.querySelector('.content').scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderMissingDataNotice(data) {
+      document.getElementById('readerTitle').textContent = data.dataMissingTitle;
+      document.getElementById('readerPath').textContent = '00-html/00-docs-data.js';
+      document.getElementById('readerRaw').href = '../scripts/build-docs-data.mjs';
+      document.getElementById('readerBody').innerHTML = `
+        <section class="notice">
+          <h1>${escapeHtml(data.dataMissingTitle)}</h1>
+          <p>${escapeHtml(data.dataMissingBody)}</p>
+          <pre><code>node scripts/build-docs-data.mjs</code></pre>
+          <p>${escapeHtml(data.dataMissingAfter)}</p>
+        </section>
+      `;
+      document.getElementById('docNav').innerHTML = '';
+    }
+
+    function stripFrontmatter(markdown) {
+      return markdown.replace(/^---\n[\s\S]*?\n---\n+/, '');
+    }
+
+    function stripReadingNavigation(markdown) {
+      return markdown.replace(/\n---\n\n## (阅读导航|Reading Navigation)\n[\s\S]*$/m, '');
+    }
+
+    function extractTitle(markdown) {
+      if (!markdown) return '';
+      const heading = stripFrontmatter(markdown).match(/^#\s+(.+)$/m);
+      return heading ? heading[1].trim() : '';
+    }
+
+    function extractReadingNavigation(markdown, currentPath) {
+      const clean = stripFrontmatter(markdown);
+      const marker = clean.match(/## (阅读导航|Reading Navigation)\n([\s\S]*)$/);
+      if (!marker) return {};
+
+      const block = marker[2];
+      const labels = {
+        previous: currentLang === 'zh' ? '上一篇' : 'Previous',
+        next: currentLang === 'zh' ? '下一篇' : 'Next',
+        back: currentLang === 'zh' ? '返回' : 'Back'
+      };
+
+      return Object.fromEntries(Object.entries(labels).map(([key, label]) => {
+        const line = block.split(/\r?\n/).find((item) => new RegExp(`^${label}[：:]`).test(item.trim()));
+        return [key, parseNavLine(line || '', currentPath)];
+      }));
+    }
+
+    function parseNavLine(line, currentPath) {
+      const value = line.replace(/^[^：:]+[：:]\s*/, '').trim();
+      if (!value || value === '无' || value === 'None') {
+        return null;
+      }
+
+      const linked = value.match(/\[([^\]]+)\]\(([^)]+)\)/);
+      if (linked) {
+        const path = resolvePath(currentPath, linked[2]);
+        return { label: linked[1], path };
+      }
+
+      return { label: value, path: '' };
+    }
+
+    function renderBottomNav(markdown, currentPath, data) {
+      const nav = extractReadingNavigation(markdown, currentPath);
+      const items = [
+        ['previous', data.previous],
+        ['back', data.back],
+        ['next', data.next]
+      ];
+
+      if (!items.some(([key]) => nav[key])) {
+        return '';
+      }
+
+      return `
+        <h2 class="doc-nav-title">${data.bottomNav}</h2>
+        <div class="doc-nav-grid">
+          ${items.map(([key, label]) => renderBottomNavButton(label, nav[key], data)).join('')}
+        </div>
+      `;
+    }
+
+    function renderBottomNavButton(label, target, data) {
+      if (!target || !target.path || !(window.COMPUTER_USE_DOCS || {})[target.path]) {
+        return `
+          <div class="doc-nav-button" aria-disabled="true">
+            <span>${label}</span>
+            <strong>${target?.label || data.none}</strong>
+          </div>
+        `;
+      }
+
+      return `
+        <a class="doc-nav-button" href="#doc=${encodeURIComponent(target.path)}" data-doc-link="${escapeAttr(target.path)}">
+          <span>${label}</span>
+          <strong>${escapeHtml(extractTitle((window.COMPUTER_USE_DOCS || {})[target.path]) || target.label)}</strong>
+        </a>
+      `;
+    }
+
+    function renderMarkdown(markdown, currentPath) {
+      const lines = markdown.split(/\r?\n/);
+      let html = '';
+      let paragraph = [];
+      let list = null;
+      let table = [];
+      let inCode = false;
+      let code = [];
+
+      function flushParagraph() {
+        if (paragraph.length) {
+          html += `<p>${inline(paragraph.join(' '), currentPath)}</p>`;
+          paragraph = [];
+        }
+      }
+
+      function flushList() {
+        if (list) {
+          html += `<${list.type}>${list.items.map((item) => `<li>${inline(item, currentPath)}</li>`).join('')}</${list.type}>`;
+          list = null;
+        }
+      }
+
+      function flushTable() {
+        if (table.length) {
+          html += renderTable(table, currentPath);
+          table = [];
+        }
+      }
+
+      function flushBlocks() {
+        flushParagraph();
+        flushList();
+        flushTable();
+      }
+
+      for (const line of lines) {
+        if (line.startsWith('```')) {
+          if (inCode) {
+            html += `<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`;
+            code = [];
+            inCode = false;
+          } else {
+            flushBlocks();
+            inCode = true;
+          }
+          continue;
+        }
+
+        if (inCode) {
+          code.push(line);
+          continue;
+        }
+
+        if (!line.trim()) {
+          flushBlocks();
+          continue;
+        }
+
+        if (/^\|.+\|$/.test(line.trim())) {
+          flushParagraph();
+          flushList();
+          table.push(line.trim());
+          continue;
+        }
+
+        if (/^#{1,3}\s+/.test(line)) {
+          flushBlocks();
+          const level = line.match(/^#+/)[0].length;
+          html += `<h${level}>${inline(line.replace(/^#{1,3}\s+/, ''), currentPath)}</h${level}>`;
+          continue;
+        }
+
+        if (line.trim() === '---') {
+          flushBlocks();
+          html += '<hr>';
+          continue;
+        }
+
+        const unordered = line.match(/^\s*[-*]\s+(.*)$/);
+        const ordered = line.match(/^\s*\d+\.\s+(.*)$/);
+        if (unordered || ordered) {
+          flushParagraph();
+          flushTable();
+          const type = unordered ? 'ul' : 'ol';
+          const item = (unordered || ordered)[1];
+          if (!list || list.type !== type) {
+            flushList();
+            list = { type, items: [] };
+          }
+          list.items.push(item);
+          continue;
+        }
+
+        paragraph.push(line.trim());
+      }
+
+      if (inCode) {
+        html += `<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`;
+      }
+      flushBlocks();
+      return html;
+    }
+
+    function renderTable(rows, currentPath) {
+      const parsed = rows
+        .filter((row) => !/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(row))
+        .map((row) => splitTableRow(row).map((cell) => cell.trim()));
+
+      if (!parsed.length) return '';
+      const head = parsed[0];
+      const body = parsed.slice(1);
+      return `<table><thead><tr>${head.map((cell) => `<th>${inline(cell, currentPath)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inline(cell, currentPath)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+
+    function splitTableRow(row) {
+      const source = row.replace(/^\|/, '').replace(/\|$/, '');
+      const cells = [];
+      let cell = '';
+      let codeFence = 0;
+
+      for (let index = 0; index < source.length; index += 1) {
+        const char = source[index];
+        const next = source[index + 1];
+
+        if (char === '\\' && next === '|') {
+          cell += '|';
+          index += 1;
+          continue;
+        }
+
+        if (char === '`') {
+          let runLength = 1;
+          while (source[index + runLength] === '`') {
+            runLength += 1;
+          }
+
+          if (!codeFence) {
+            codeFence = runLength;
+          } else if (runLength === codeFence) {
+            codeFence = 0;
+          }
+
+          cell += '`'.repeat(runLength);
+          index += runLength - 1;
+          continue;
+        }
+
+        if (char === '|' && !codeFence) {
+          cells.push(cell);
+          cell = '';
+          continue;
+        }
+
+        cell += char;
+      }
+
+      cells.push(cell);
+      return cells;
+    }
+
+    function inline(text, currentPath) {
+      let output = escapeHtml(text);
+      output = output.replace(/(`+)(.+?)\1/g, (_, ticks, value) => `<code>${value.trim()}</code>`);
+      output = output.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      output = output.replace(/\[([ x])\]/g, (_, checked) => `<input type="checkbox" disabled${checked === 'x' ? ' checked' : ''}>`);
+      output = output.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const resolved = resolvePath(currentPath, href);
+        if ((window.COMPUTER_USE_DOCS || {})[resolved]) {
+          return `<a href="#doc=${encodeURIComponent(resolved)}" data-doc-link="${escapeAttr(resolved)}">${label}</a>`;
+        }
+        return `<a href="${escapeAttr(resolveExternalHref(currentPath, href))}">${label}</a>`;
+      });
+      return output;
+    }
+
+    function resolvePath(currentPath, href) {
+      if (/^(https?:|mailto:|#)/.test(href)) return href;
+      const base = currentPath.split('/').slice(0, -1);
+      for (const part of href.split('/')) {
+        if (!part || part === '.') continue;
+        if (part === '..') base.pop();
+        else base.push(part);
+      }
+      return base.join('/');
+    }
+
+    function resolveExternalHref(currentPath, href) {
+      if (/^(https?:|mailto:|#)/.test(href)) return href;
+      return `../${resolvePath(currentPath, href)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replaceAll("'", '&#39;');
+    }
+
+    function getHashDoc() {
+      const match = location.hash.match(/doc=([^&]+)/);
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    document.querySelector('.reader').addEventListener('click', (event) => {
+      const link = event.target.closest('[data-doc-link]');
+      if (!link) return;
+      event.preventDefault();
+      openDoc(link.dataset.docLink, true);
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((button) => {
+      button.addEventListener('click', () => {
+        currentLang = button.dataset.setLang;
+        localStorage.setItem('computer-use-guide-lang', currentLang);
+        const docs = window.COMPUTER_USE_DOCS || {};
+        if (!docs[currentDoc] || (currentDoc.endsWith('.zh.md') && currentLang === 'en') || (currentDoc.endsWith('.en.md') && currentLang === 'zh')) {
+          currentDoc = content[currentLang].defaultDoc;
+          history.replaceState(null, '', `#doc=${encodeURIComponent(currentDoc)}`);
+        }
+        renderShell(currentLang);
+        openDoc(currentDoc, false);
+      });
+    });
+
+    document.getElementById('navFilter').addEventListener('input', applyNavFilter);
+
+    renderShell(currentLang);
+    if (!window.COMPUTER_USE_DOCS) {
+      renderMissingDataNotice(content[currentLang]);
+    } else {
+      if (!(window.COMPUTER_USE_DOCS || {})[currentDoc]) {
+        currentDoc = content[currentLang].defaultDoc;
+      }
+      openDoc(currentDoc, !getHashDoc());
+    }
+  </script>
+</body>
+</html>
